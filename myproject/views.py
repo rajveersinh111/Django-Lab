@@ -1,0 +1,32 @@
+# from django.http import HttpResponse
+from django.shortcuts import render
+# def hello(request):
+#     return render(request,'hello.html')
+def calculator(request):
+    result = None
+    error = ""
+
+    if request.method == "POST":
+        num1 = float(request.POST.get('num1'))
+        num2 = float(request.POST.get('num2'))
+        operation = request.POST.get('operation')
+
+        if operation == 'add':
+            result = num1 + num2
+
+        elif operation == 'sub':
+            result = num1 - num2
+
+        elif operation == 'mul':
+            result = num1 * num2
+
+        elif operation == 'div':
+            if num2 != 0:
+                result = num1 / num2
+            else:
+                error = "Cannot divide by zero"
+
+    return render(request, 'calculator.html', {
+        'result': result,
+        'error': error
+    }) 
